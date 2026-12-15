@@ -38,6 +38,8 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     if (data.secret !== SECRET) return reply({ ok: false, error: "unauthorized" });
+    // Health check: reports whether email alerts can be sent. Saves no row and sends no email.
+    if (data.check === true) return reply({ ok: true, check: true, email: emailStatus() });
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
@@ -46,8 +48,8 @@ function doPost(e) {
     } finally {
       lock.releaseLock();
     }
-    notifyNewLead(data); // after the row is saved; a failed email never loses the lead
-    return reply({ ok: true, tab: SHEET_NAME, sheet: SpreadsheetApp.openById(SPREADSHEET_ID).getName() });
+    const email = notifyNewLead(data); // after the row is saved; a failed email never loses the lead
+    return reply({ ok: true, email: email, tab: SHEET_NAME, sheet: SpreadsheetApp.openById(SPREADSHEET_ID).getName() });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
   }
@@ -55,7 +57,7 @@ function doPost(e) {
 
 /** Emails the OZMO team a summary of the new franchise enquiry, with tap-to-call and WhatsApp links. */
 function notifyNewLead(data) {
-  if (!NOTIFY_EMAILS || NOTIFY_EMAILS.indexOf("@example.com") !== -1) return;
+  if (!NOTIFY_EMAILS || NOTIFY_EMAILS.indexOf("@example.com") !== -1) return "skipped: NOTIFY_EMAILS is not set";
   try {
     const esc = (v) =>
       String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -97,14 +99,26 @@ function notifyNewLead(data) {
       htmlBody: html,
       name: "OZMO Franchise Leads",
     });
+    return "sent to " + NOTIFY_EMAILS;
   } catch (err) {
     console.error("Lead email failed: " + err);
+    return "failed: " + err;
+  }
+}
+
+/** Whether email alerts are set up: address present, permission granted, daily quota left. */
+function emailStatus() {
+  if (!NOTIFY_EMAILS || NOTIFY_EMAILS.indexOf("@example.com") !== -1) return "not set: NOTIFY_EMAILS is empty or still the placeholder";
+  try {
+    return "ready: sends to " + NOTIFY_EMAILS + " (" + MailApp.getRemainingDailyQuota() + " emails left today)";
+  } catch (err) {
+    return "blocked: " + err;
   }
 }
 
 /** Run once from the editor (▶ Run → testEmail) to approve email permission and send a sample. */
 function testEmail() {
-  notifyNewLead({
+  const result = notifyNewLead({
     name: "Test Franchise Lead",
     phone: "9876543210",
     city: "Mohali",
@@ -112,6 +126,7 @@ function testEmail() {
     message: "Test enquiry, please ignore",
     submitted_at: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
   });
+  console.log("testEmail: " + result);
 }
 
 function getSheet() {

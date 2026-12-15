@@ -68,6 +68,9 @@ async function saveToSheet(kind: Kind, row: Record<string, string | null>) {
       console.error(`Google Sheet (${kind}) append failed:`, res.status, json);
       return false;
     }
+    if (typeof json.email === "string" && !json.email.startsWith("sent")) {
+      console.error(`Google Sheet (${kind}) lead email not sent:`, json.email);
+    }
     return true;
   } catch (err) {
     console.error(`Google Sheet (${kind}) append error:`, err);

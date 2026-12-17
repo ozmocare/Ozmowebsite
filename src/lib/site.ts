@@ -8,12 +8,13 @@ export const site = {
   email: "ozmocare@gmail.com",
   address: "D Block, South City, Ayali Khurd, Ludhiana, Punjab 142027",
   foundedYears: 12,
-  // TODO: replace with the real profile URLs
+  // OZMO's own profile URLs. Leave a value empty ("") to hide that icon.
+  // TODO: fill in from OZMO (e.g. "https://www.instagram.com/<handle>/").
   socials: {
-    x: "https://x.com/",
-    instagram: "https://www.instagram.com/",
-    linkedin: "https://www.linkedin.com/",
-    youtube: "https://www.youtube.com/",
+    x: "",
+    instagram: "",
+    linkedin: "",
+    youtube: "",
   },
 };
 
@@ -54,6 +55,7 @@ export type Location = {
 
 // Branches with a street address get their own page at /locations/[slug].
 // Still missing: Pakhowal Road photo, Jagraon phone number.
+// TODO: confirm with OZMO — Haibowal and Field Ganj currently share +91 98153 83875.
 export const locations: Location[] = [
   {
     slug: "south-city",
@@ -166,6 +168,9 @@ export const soonLocations = locations.filter((l) => l.status === "soon");
 /** Open branches with full details — these get a page at /locations/[slug]. */
 export const detailedLocations = openLocations.filter((l) => l.street);
 
+/** "Jagraon" rather than "Jagraon, Jagraon" when the branch area is the town itself. */
+export const placeName = (l: Location) => (l.area === l.city ? l.area : `${l.area}, ${l.city}`);
+
 export const locationTitle = (l: Location) =>
   l.area === l.city ? `OZMO Gym ${l.city}` : `OZMO Gym ${l.area}, ${l.city}`;
 export const fullAddress = (l: Location) =>
@@ -191,24 +196,12 @@ export const stats = [
   { value: site.foundedYears, suffix: "+", label: "Years in fitness" },
 ];
 
-export const testimonials = [
-  {
-    quote:
-      "Amazing gym! Knowledgeable trainers, top-notch facilities, fun classes. I've seen great results and love the OZMO community.",
-    name: "Simran Kaur",
-    role: "Model",
-    image: "/images/testimonial-1.jpg",
-  },
-  {
-    quote:
-      "Overcame gym intimidation with the friendly atmosphere. Personalized plan helped me reach my fitness goals. Feeling stronger and more confident.",
-    name: "Abhi V.",
-    role: "Software engineer",
-    image: "/images/testimonial-2.jpg",
-  },
-];
+export type Testimonial = { quote: string; name: string; role?: string; image?: string };
 
-// Slides 2 and 3 are placeholders — replace with real member results.
+// Real member reviews only, in the member's own words and with their permission.
+// The section is hidden while this list is empty; real transformations are shown instead.
+export const testimonials: Testimonial[] = [];
+
 export type Transformation = {
   /** Shown as the heading; leave out to show "Client transformation" (no names without consent). */
   name?: string;
@@ -302,9 +295,9 @@ export const budgetRanges = ["Under ₹25 L", "₹25 L - ₹50 L", "₹50 L - �
  */
 export const roiDefaults = {
   investment: { value: 7500000, min: 3000000, max: 20000000, step: 500000 },
-  members: { value: 450, min: 100, max: 1500, step: 25 },
+  members: { value: 400, min: 100, max: 1500, step: 25 },
   fee: { value: 2000, min: 800, max: 5000, step: 100 },
-  costs: { value: 550000, min: 150000, max: 2000000, step: 25000 },
+  costs: { value: 575000, min: 150000, max: 2000000, step: 25000 },
 };
 
 /* ------------------------------------------------------------------ */

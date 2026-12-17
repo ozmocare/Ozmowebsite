@@ -17,10 +17,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) return { title: "Article not found", robots: { index: false } };
-  const description = post.excerpt ?? post.content.slice(0, 155);
+  const description = (post.excerpt || post.content.replace(/[#*_>`[\]()!-]/g, " ").replace(/\s+/g, " ").trim()).slice(0, 155);
+  // Very short posts would be "thin content" in Google; keep them out of search until they're written up.
+  const thin = post.content.trim().split(/\s+/).length < 150;
   return {
     title: post.title,
     description,
+    ...(thin && { robots: { index: false, follow: true } }),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
@@ -29,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       description,
       publishedTime: post.published_at ?? undefined,
       modifiedTime: post.updated_at,
-      images: post.cover_image ? [post.cover_image] : undefined,
+      images: [post.cover_image || "/opengraph-image.jpg"],
     },
   };
 }

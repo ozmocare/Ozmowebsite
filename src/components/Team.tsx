@@ -8,7 +8,7 @@ const team = [
     name: "Jaspreet Soni",
     role: "CEO, OZMO",
     image: "/images/team-1.jpg",
-    bio: "Jaspreet has spent over 20 years in the fitness industry and has grown OZMO into one of Ludhiana's leading fitness destinations.",
+    bio: "Jaspreet has 20 years in the fitness industry, and for the last 12+ of them has built OZMO into one of Ludhiana's leading fitness destinations.",
   },
   {
     name: "James Smith",

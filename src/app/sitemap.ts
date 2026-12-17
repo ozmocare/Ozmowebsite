@@ -10,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about", priority: 0.7 },
     { path: "/contact", priority: 0.7 },
     { path: "/blog", priority: 0.7 },
+    { path: "/privacy", priority: 0.3 },
     ...serviceLinks.map((s) => ({ path: s.href, priority: 0.8 })),
     ...detailedLocations.map((l) => ({ path: `/locations/${l.slug}`, priority: 0.8 })),
   ];

@@ -103,6 +103,10 @@ export default function Transformations() {
           </div>
         </div>
 
+        <p className="mt-6 text-sm text-white/45">
+          Real OZMO client, shown with their consent. Individual results vary with training, diet and consistency.
+        </p>
+
         {count > 1 && (
           <div className="mt-10 flex gap-2">
             {transformations.map((_, i) => (

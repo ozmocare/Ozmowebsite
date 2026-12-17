@@ -16,6 +16,7 @@ import {
   locationTitle,
   mapSrc,
   openLocations,
+  placeName,
   serviceLinks,
   site,
   telHref,
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/locations/[slug]"
   const { slug } = await params;
   const l = find(slug);
   if (!l) return {};
-  const title = `Gym in ${l.area}, ${l.city} | ${l.brand ?? "OZMO Gym"}`;
+  const title = `Gym in ${placeName(l)} | ${l.brand ?? "OZMO Gym"}`;
   const description = `${l.brand ?? "OZMO Gym"} ${l.area}: ${fullAddress(l)}.${l.phone ? ` Call ${l.phone}.` : ""} Open 5 a.m.–11 p.m. daily with modern equipment, expert trainers and steam & spa. Enquire about membership today.`;
   return {
     title: { absolute: title },
@@ -73,7 +74,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         eyebrow={l.brand ?? "OZMO Gym"}
         title={
           <>
-            Gym in <span className="text-brand">{l.area}</span>, {l.city}
+            Gym in <span className="text-brand">{l.area}</span>
+            {l.area !== l.city && <>, {l.city}</>}
           </>
         }
         lead={`${locationTitle(l)} — premium strength and cardio floors, expert trainers and post-workout recovery, open every day from 5 a.m.`}

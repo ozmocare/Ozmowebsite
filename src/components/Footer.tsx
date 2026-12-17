@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import CopyrightYear from "./CopyrightYear";
 import Logo from "./Logo";
 import { SocialLinks } from "./Socials";
 import { locationHref, navLinks, openLocations, serviceLinks, site, soonLocations } from "@/lib/site";
@@ -55,14 +56,12 @@ export default function Footer() {
 
         <div>
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-brand">Contact</h2>
-          <p className="mt-5 text-sm leading-6 text-white/50">
-            For calls, use your branch&apos;s number on the{" "}
-            <Link href="/locations" className="text-brand hover:underline">
-              locations page
-            </Link>
-            .
-          </p>
-          <ul className="mt-4 space-y-4 text-white/70">
+          <ul className="mt-5 space-y-4 text-white/70">
+            <li>
+              <Link href="/locations" className="flex items-start gap-3 hover:text-brand">
+                <Phone size={18} className="mt-0.5 shrink-0 text-brand" /> Call your nearest branch
+              </Link>
+            </li>
             <li>
               <a href={`mailto:${site.email}`} className="flex items-start gap-3 hover:text-brand">
                 <Mail size={18} className="mt-0.5 shrink-0 text-brand" /> {site.email}
@@ -79,17 +78,13 @@ export default function Footer() {
       </div>
 
       <div className="wrap flex flex-col gap-3 border-t border-white/10 py-8 text-sm text-white/45 sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2025 OZMO Gym &amp; Spa. All rights reserved.</p>
-        {/* TODO: link these once the policy documents are ready */}
+        <p>© <CopyrightYear /> OZMO Gym &amp; Spa. All rights reserved.</p>
+        {/* Terms and Refunds will be added once OZMO supplies its policies. */}
         <ul className="flex gap-6">
           <li>
-            <a href="#" className="hover:text-brand">Terms</a>
-          </li>
-          <li>
-            <a href="#" className="hover:text-brand">Privacy</a>
-          </li>
-          <li>
-            <a href="#" className="hover:text-brand">Refunds</a>
+            <Link href="/privacy" className="hover:text-brand">
+              Privacy
+            </Link>
           </li>
         </ul>
       </div>

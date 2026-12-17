@@ -14,7 +14,7 @@ import { homeFaqs, locationHref, openLocations, site, soonLocations, stats } fro
 
 const services = [
   { label: "Gym", text: "Strength & free-weight zones", image: "/images/luxe-plate-rack.jpg", href: "/services/gym" },
-  { label: "Cardio", text: "Treadmills, bikes & HIIT", image: "/images/luxe-treadmills.jpg", href: "/services/gym" },
+  { label: "Cardio", text: "Treadmills, bikes & HIIT", image: "/images/luxe-treadmills.jpg", href: "/services/gym#cardio-workout-area" },
   { label: "Kickfit", text: "Kickboxing & cross-fit", image: "/images/luxe-punching-bag.jpg", href: "/services/kickfit" },
   { label: "Yoga", text: "Flexibility & mindfulness", image: "/images/luxe-group-studio.jpg", href: "/services/yoga" },
   { label: "Swimming", text: "Coaching & lap swims", image: "/images/svc-swimming.jpg", href: "/services/swimming" },

@@ -42,9 +42,11 @@ export function SocialLinks({
   variant?: "plain" | "tile";
   className?: string;
 }) {
+  const live = names.filter((n) => site.socials[n]);
+  if (live.length === 0) return null;
   return (
     <div className={className}>
-      {names.map((n) => (
+      {live.map((n) => (
         <a
           key={n}
           href={site.socials[n]}

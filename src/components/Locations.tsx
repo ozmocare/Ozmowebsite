@@ -23,8 +23,13 @@ export function LocationCard({ l }: { l: Location }) {
             imgClassName="transition duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(252,238,0,0.18),transparent_60%)]">
-            <span className="font-display text-3xl font-black uppercase text-white/15">{l.area}</span>
+          <div
+            role="img"
+            aria-label={`OZMO Gym ${l.area}: photos coming soon`}
+            className="flex h-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_30%_20%,rgba(252,238,0,0.22),transparent_60%)]"
+          >
+            <span className="font-display text-3xl font-black uppercase text-brand">OZMO</span>
+            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-white/50">{l.area}</span>
           </div>
         )}
         <span
@@ -60,7 +65,9 @@ export function LocationCard({ l }: { l: Location }) {
                   {l.phone}
                 </a>
               ) : (
-                "Number coming soon"
+                <Link href="/enquire#form" className="text-brand hover:underline">
+                  Request a call back
+                </Link>
               )}
             </li>
             <li className="flex gap-3">

@@ -83,7 +83,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <SectionHeading eyebrow="Inside the club" title={service.areasTitle} lead={service.areasText} />
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {service.areas.map((a, i) => (
-              <li key={a.title}>
+              <li key={a.title} id={a.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-28">
                 <Reveal delay={(i % 3) * 90} className="h-full">
                   <ImageCard image={a.image} title={a.title} text={a.text} index={i} />
                 </Reveal>

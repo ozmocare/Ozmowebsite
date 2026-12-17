@@ -1,4 +1,5 @@
 import Logo from "@/components/Logo";
+import CopyrightYear from "@/components/CopyrightYear";
 import { site } from "@/lib/site";
 
 /** Distraction-free chrome for ad landing pages: logo + call-back button only. */
@@ -16,7 +17,7 @@ export default function LandingLayout({ children }: LayoutProps<"/">) {
       <main className="flex-1">{children}</main>
       <footer className="border-t border-white/10 bg-ink-2 py-8 text-center text-sm text-white/45">
         <p>
-          © 2025 OZMO Gym &amp; Spa · {site.address} · {site.hours}
+          © <CopyrightYear /> OZMO Gym &amp; Spa · {site.address} · {site.hours}
         </p>
       </footer>
     </>

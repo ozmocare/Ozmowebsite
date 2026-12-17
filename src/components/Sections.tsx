@@ -182,6 +182,7 @@ export function CtaBand({
 }
 
 export function Testimonials() {
+  if (testimonials.length === 0) return null;
   return (
     <section className="section bg-ink-2">
       <div className="wrap">
@@ -190,7 +191,7 @@ export function Testimonials() {
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 120}>
               <figure className="card flex h-full overflow-hidden">
-                <Photo src={t.image} sizes="240px" className="hidden w-48 shrink-0 sm:block md:w-56" />
+                {t.image && <Photo src={t.image} sizes="240px" className="hidden w-48 shrink-0 sm:block md:w-56" />}
                 <div className="flex flex-col p-7 md:p-9">
                   <div className="flex items-center justify-between">
                     <div className="flex gap-1 text-brand" aria-label="Rated 5 out of 5">
@@ -203,7 +204,7 @@ export function Testimonials() {
                   <blockquote className="mt-5 text-lg leading-8 text-white/85">“{t.quote}”</blockquote>
                   <figcaption className="mt-auto pt-6">
                     <span className="block font-bold">{t.name}</span>
-                    <span className="text-sm text-white/50">{t.role}</span>
+                    {t.role && <span className="text-sm text-white/50">{t.role}</span>}
                   </figcaption>
                 </div>
               </figure>

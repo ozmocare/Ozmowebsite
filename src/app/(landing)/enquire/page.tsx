@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check, Clock, Dumbbell, MapPin, ShowerHead, Star, UserCheck } from "lucide-react";
 import AdsLeadForm from "@/components/AdsLeadForm";
 import Photo from "@/components/Photo";
-import { openLocations, site, testimonials } from "@/lib/site";
+import { openLocations, site, testimonials, transformations } from "@/lib/site";
 
 // Ads landing page: kept out of search results so it doesn't compete with the main site.
 export const metadata: Metadata = {
@@ -116,6 +116,24 @@ export default function EnquirePage() {
             </ul>
           </div>
           <div className="space-y-4">
+            {testimonials.length === 0 &&
+              transformations.slice(0, 1).map((t) => (
+                <figure key={t.after} className="card overflow-hidden">
+                  <div className="grid grid-cols-2">
+                    <Photo src={t.before} alt={`Before: ${t.weight[0]} kg`} sizes="(min-width: 1024px) 22vw, 50vw" className="aspect-[3/4]" />
+                    <Photo src={t.after} alt={`After: ${t.weight[1]} kg`} sizes="(min-width: 1024px) 22vw, 50vw" className="aspect-[3/4]" />
+                  </div>
+                  <figcaption className="p-6">
+                    <p className="font-display text-2xl font-black uppercase">
+                      {t.weight[0]} kg <span className="text-white/40">→</span> <span className="text-brand">{t.weight[1]} kg</span>
+                    </p>
+                    <p className="mt-2 text-sm text-white/55">
+                      {t.name ?? "OZMO client"}
+                      {t.duration ? ` · ${t.duration}` : ""} · shown with consent. Individual results vary.
+                    </p>
+                  </figcaption>
+                </figure>
+              ))}
             {testimonials.map((t) => (
               <figure key={t.name} className="card p-6">
                 <div className="flex gap-1 text-brand" aria-label="Rated 5 out of 5">
@@ -125,7 +143,7 @@ export default function EnquirePage() {
                 </div>
                 <blockquote className="mt-3 leading-7 text-white/85">“{t.quote}”</blockquote>
                 <figcaption className="mt-3 font-bold">
-                  {t.name} <span className="font-normal text-white/50">· {t.role}</span>
+                  {t.name} {t.role && <span className="font-normal text-white/50">· {t.role}</span>}
                 </figcaption>
               </figure>
             ))}

@@ -5,6 +5,7 @@ import { LudhianaMap } from "@/components/Locations";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { CtaBand, PageHero, SectionHeading, Testimonials } from "@/components/Sections";
+import Transformations from "@/components/Transformations";
 import Stats from "@/components/Stats";
 import Team from "@/components/Team";
 import { openLocations, site, soonLocations, stats } from "@/lib/site";
@@ -97,6 +98,7 @@ export default function AboutPage() {
       </section>
 
       <Team />
+      <Transformations />
       <Testimonials />
 
       <CtaBand

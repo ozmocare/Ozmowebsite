@@ -210,7 +210,7 @@ export const equipmentBrands = ["Aerofit", "GrooveFit", "MATRIX", "BeatPulse", "
 export const amenities = [
   {
     title: "Steam rooms",
-    text: "Experience ultimate relaxation, body detoxification, and enhanced health.",
+    text: "Unwind after your workout: steam helps you relax and recover.",
     image: "/images/premium-sauna.jpg",
   },
   {

@@ -45,7 +45,7 @@ export default function LocationFinder() {
                       {l.street ? fullAddress(l) : "Address details coming soon"}
                     </span>
                     <span className="flex gap-2">
-                      <Phone size={16} className="mt-0.5 shrink-0 text-brand" /> {l.phone ?? "Number coming soon"}
+                      <Phone size={16} className="mt-0.5 shrink-0 text-brand" /> {l.phone ?? "Call back on request"}
                     </span>
                   </span>
                 )}

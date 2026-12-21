@@ -65,7 +65,7 @@ export const locations: Location[] = [
     brand: "OZMO Gym Luxe",
     street: "D Block, South City, Ayali Khurd",
     postalCode: "142027",
-    phone: "+91 98144 23444",
+    phone: "+91 98888 89301",
     image: "/images/luxe-logo-wall.jpg",
   },
   {

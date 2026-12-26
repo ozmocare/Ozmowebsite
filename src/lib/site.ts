@@ -6,6 +6,8 @@ export const site = {
   hours: "5 a.m - 11 p.m (Mon - Sun)",
   openingHours: "Mo-Su 05:00-23:00",
   email: "ozmocare@gmail.com",
+  /** Main number (South City head office). Google Ads verifies it against the site, so it must match the ads. */
+  phone: "+91 98888 89301",
   address: "D Block, South City, Ayali Khurd, Ludhiana, Punjab 142027",
   foundedYears: 12,
   // OZMO's own profile URLs. Leave a value empty ("") to hide that icon.
@@ -65,7 +67,7 @@ export const locations: Location[] = [
     brand: "OZMO Gym Luxe",
     street: "D Block, South City, Ayali Khurd",
     postalCode: "142027",
-    phone: "+91 98888 89301",
+    phone: site.phone,
     image: "/images/luxe-logo-wall.jpg",
   },
   {

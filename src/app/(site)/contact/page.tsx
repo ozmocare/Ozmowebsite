@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import JsonLd, { breadcrumbSchema } from "@/components/JsonLd";
 import { ContactForm } from "@/components/LeadForms";
 import LocationFinder from "@/components/LocationFinder";
 import Reveal from "@/components/Reveal";
 import { PageHero, SectionHeading } from "@/components/Sections";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact OZMO Gym Ludhiana",
@@ -51,6 +51,20 @@ export default function ContactPage() {
             </div>
           </Reveal>
           <ul className="grid gap-4">
+            {/* Not wrapped in Reveal: the number must be visible without JavaScript (Google Ads phone verification). */}
+            <li>
+              <div className="card flex h-full items-center gap-5 p-6">
+                <span className="icon-badge">
+                  <Phone size={22} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-wider text-white/50">Call us</p>
+                  <a href={telHref(site.phone)} className="mt-1 block text-lg font-bold hover:text-brand">
+                    {site.phone}
+                  </a>
+                </div>
+              </div>
+            </li>
             {cards.map((c, i) => (
               <li key={c.label}>
                 <Reveal delay={i * 80} className="card flex h-full items-center gap-5 p-6">

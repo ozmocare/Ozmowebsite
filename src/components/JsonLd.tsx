@@ -36,6 +36,7 @@ export function organizationSchema() {
     url: siteUrl,
     logo: `${siteUrl}/brand/ozmo-logo.png`,
     email: site.email,
+    telephone: site.phone.replace(/\s/g, ""),
     address: {
       "@type": "PostalAddress",
       streetAddress: "D Block, South City, Ayali Khurd",

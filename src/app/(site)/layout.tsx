@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GoogleTagManager from "@/components/GoogleTagManager";
 import OfferPopup from "@/components/OfferPopup";
 import { getLiveOffers } from "@/lib/offers";
 
@@ -9,6 +10,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const offers = await getLiveOffers();
   return (
     <>
+      <GoogleTagManager />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

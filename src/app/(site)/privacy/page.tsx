@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { url: "/privacy" },
 };
 
-const LAST_UPDATED = "17 December 2026";
+const LAST_UPDATED = "26 December 2026";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="What we collect">
-          <p>We only collect what you choose to give us in our forms:</p>
+          <p>We collect what you choose to give us in our forms, and basic information about how the website is used:</p>
           <ul className={list}>
             <li>
               <strong>Membership enquiries and the contact form:</strong> your name, phone number, email (optional),
@@ -78,6 +78,10 @@ export default function PrivacyPage() {
             <li>
               <strong>How you reached us:</strong> the page you submitted the form on and, if you came from an online
               ad, the campaign details in the link (such as the ad source, campaign name and Google Ads click ID).
+            </li>
+            <li>
+              <strong>Website use:</strong> the pages you view, links you click, your approximate location, and your
+              device and browser type, collected through Google Analytics.
             </li>
           </ul>
           <p>
@@ -111,7 +115,20 @@ export default function PrivacyPage() {
           <p>We do not sell or rent your personal information to anyone.</p>
         </Section>
 
-        <Section title="Cookies and advertising">
+        <Section title="Cookies, analytics and advertising">
+          <p>
+            We use Google Tag Manager and Google Analytics to see how visitors find and use this website. Google Analytics
+            sets cookies in your browser to do this. You can opt out with{" "}
+            <a
+              href="https://tools.google.com/dlpage/gaoptout"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand hover:underline"
+            >
+              Google&apos;s opt-out add-on
+            </a>
+            .
+          </p>
           <p>
             When our Google Ads tag is active, Google may set cookies or use similar technology to tell us when someone
             who clicked one of our ads sends an enquiry. This helps us measure our advertising. You can control ad
